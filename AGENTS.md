@@ -11,8 +11,9 @@ dotnet build
 # Run tests
 dotnet test
 
-# Publish single-file executables for all platforms
-dotnet publish --configuration Release
+# Publish one platform's single-file executable (win-x64, osx-x64, osx-arm64 or linux-x64).
+# Native AOT needs the target OS's toolchain, so release.yml builds each one on its own OS.
+dotnet publish Slic3rPostProcessingUploader/Slic3rPostProcessingUploader.csproj --configuration Release --runtime win-x64
 ```
 
 ## Architecture
@@ -59,7 +60,7 @@ OrcaSlicer, PrusaSlicer, Bambu Studio, FLSun Slicer, Anycubic Slicer Next
 - **Services/Installer/ISlicerProfileInstaller.cs**: Interface for each slicer family's installer
 - **Services/Installer/OrcaFamily/OrcaFamilyProfileInstaller.cs**: Abstract base with all JSON profile logic
 - **Services/Installer/SlicerConfigRoot.cs**: Pure, testable resolver for the per-OS config root (`%APPDATA%`, `~/Library/Application Support`, `$XDG_CONFIG_HOME`/`~/.config`). Use `SpecialFolder.UserProfile` for home, never `Personal` (that is `~/Documents` on Unix)
-- **Services/Installer/OrcaFamily/**: Concrete subclasses — OrcaSlicerInstaller, SnapmakerOrcaInstaller, AnycubicSlicerNextInstaller (one property each)
+- **Services/Installer/OrcaFamily/**: Concrete subclasses — OrcaSlicerInstaller, SnapmakerOrcaInstaller, AnycubicSlicerNextInstaller (two properties each: `SlicerName`, `SlicerDirectoryName`)
 - **Services/Installer/SlicerInstallerRegistry.cs**: Registry of all supported installers — add new slicers here
 - **Services/Installer/WizardService.cs**: Interactive terminal wizard driving the install/uninstall flow (`install`/`uninstall` verbs, `--dry-run`)
 
@@ -91,7 +92,7 @@ A placeholder that is alone on its line renders as a block: each line of the val
 - `Render` must never throw: catch, `context.DebugLog(...)`, and return empty or a degraded value. The uploader must not fail a print log because of a note section
 - Everything a placeholder may touch comes from `ParseOptions` (stream opener, debug log, slicer config roots). `ParseGcode(string)` uses `ParseOptions.InMemory`, which has no file or config access, so unit tests and fixture snapshots are hermetic; `Program.cs` passes the real file and `SlicerInstallerRegistry.OrcaFamilyConfigRoots`
 - `SlicerConfigParser` (the API's entry point) has only a settings block, so a placeholder there sees no toolpaths and no config roots. Make sure a new one still renders something sensible from settings alone, or nothing
-- Computed keys are excluded from the parser-factory heuristic score and from `TemplatePlaceholderCoverageTests`
+- Computed keys are excluded from the `SlicerDetector` heuristic score and from `TemplatePlaceholderCoverageTests`
 
 ## Testing
 
