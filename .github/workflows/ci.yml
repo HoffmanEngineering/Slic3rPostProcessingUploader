@@ -53,8 +53,10 @@ jobs:
         run: dotnet new globaljson --sdk-version ${{ steps.setup-dotnet.outputs.dotnet-version }} --force
       - name: Verify SDK Installation
         run: dotnet --info
-      # Mostly for Windows, where unpacking the packages (the AOT compiler among them) takes a minute.
+      # Windows only: unpacking the packages (the AOT compiler among them) takes a minute there, and 10 to 20 seconds
+      # on the others, about what the cache itself takes.
       - name: Cache NuGet packages
+        if: runner.os == 'Windows'
         uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
