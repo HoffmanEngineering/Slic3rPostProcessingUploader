@@ -45,7 +45,8 @@ jobs:
       - name: Build
         run: dotnet build --configuration Release --no-restore
       - name: Test
-        run: dotnet test --no-restore --verbosity normal
+        # The Release build from the step above; without these flags it compiles again as Debug.
+        run: dotnet test --configuration Release --no-build --verbosity normal
 
       # The version comes from the tag alone: v1.2.0 -> -p:Version=1.2.0, which the SDK
       # turns into AssemblyVersion, FileVersion and InformationalVersion, so the binary's
