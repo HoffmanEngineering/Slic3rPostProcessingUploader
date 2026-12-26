@@ -95,13 +95,17 @@ public sealed class HostileInputTests
         Assert.AreEqual(int.MaxValue, parser.ParseAsSeconds("2147483647s"));
     }
 
-    public static IEnumerable<object[]> ThumbnailTexts()
+    /// <summary>
+    /// A name and the text to scan, or a fixture and no text. MSTest copies test data into every test's name and
+    /// result, so passing a fixture's content (up to 2 MB) made the run most of a minute longer.
+    /// </summary>
+    public static IEnumerable<object?[]> ThumbnailTexts()
     {
         foreach (var slicer in new[] { "OrcaSlicer", "PrusaSlicer", "BambuStudio", "FLSunSlicer", "AnycubicSlicerNext" })
         {
             foreach (var fixture in TestData.EnumerateFixtures(slicer))
             {
-                yield return [fixture, TestData.Load(fixture)];
+                yield return [fixture, null];
             }
         }
 
@@ -118,8 +122,10 @@ public sealed class HostileInputTests
 
     [TestMethod]
     [DynamicData(nameof(ThumbnailTexts), DynamicDataSourceType.Method)]
-    public void ThumbnailScanner_FindsWhatTheLegacyRegexMatched(string name, string text)
+    public void ThumbnailScanner_FindsWhatTheLegacyRegexMatched(string name, string? text)
     {
+        text ??= TestData.Load(name);
+
         var expected = LegacyThumbnailRegex.Matches(text)
             .Select(m => new ThumbnailScanner.Block(m.Groups[1].Value, m.Groups[2].Value, m.Groups[3].Value))
             .ToList();
