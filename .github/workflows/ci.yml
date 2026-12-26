@@ -58,7 +58,8 @@ jobs:
       - name: Build
         run: dotnet build --configuration Release --no-restore
       - name: Test
-        run: dotnet test --no-restore --verbosity normal
+        # The Release build from the step above; without these flags it compiles again as Debug.
+        run: dotnet test --configuration Release --no-build --verbosity normal
       # Catches a broken package (metadata, packed README, embedded templates) before a lib-v* tag finds it.
       - name: Pack library
         if: runner.os == 'Linux'
