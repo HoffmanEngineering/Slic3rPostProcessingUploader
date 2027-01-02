@@ -16,6 +16,7 @@
           "Id": "00000000-0000-0000-0000-000000000000",
           "DisplayName": "Other"
         },
+        "Slot": 0,
         "AmountMg": null,
         "LengthInM": null,
         "VolumeMl": null,
@@ -32,6 +33,7 @@
           "Id": "00000000-0000-0000-0000-000000000000",
           "DisplayName": "Other"
         },
+        "Slot": 1,
         "AmountMg": null,
         "LengthInM": null,
         "VolumeMl": null,
@@ -48,6 +50,7 @@
           "Id": "00000000-0000-0000-0000-000000000000",
           "DisplayName": "Other"
         },
+        "Slot": 2,
         "AmountMg": null,
         "LengthInM": null,
         "VolumeMl": null,
@@ -64,6 +67,7 @@
           "Id": "00000000-0000-0000-0000-000000000000",
           "DisplayName": "Other"
         },
+        "Slot": 3,
         "AmountMg": null,
         "LengthInM": null,
         "VolumeMl": null,
@@ -80,6 +84,7 @@
           "Id": "00000000-0000-0000-0000-000000000000",
           "DisplayName": "Other"
         },
+        "Slot": 4,
         "AmountMg": null,
         "LengthInM": null,
         "VolumeMl": null,

@@ -8,6 +8,11 @@ namespace PrintLog.SlicerSettings
         public string? Id { get; set; }
         public required FilamentSummary Filament { get; set; }
 
+        /// <summary>
+        /// Zero-based tool slot, preserved even when unused slots are omitted.
+        /// </summary>
+        public int? Slot { get; set; }
+
         public double? AmountMg { get; set; }
         public double? LengthInM { get; set; }
         public double? VolumeMl { get; set; }
