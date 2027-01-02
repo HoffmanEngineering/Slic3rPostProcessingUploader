@@ -428,6 +428,7 @@ namespace PrintLog.SlicerSettings
                     EstimatedSource = PrintFilamentSourceMeasurement.Length,
                     EstimatedLengthInM = Math.Round(slot.LengthMm / 1000, 3),
                     Id = null,
+                    Slot = slot.SlotIndex,
                     Notes = slot.Description,
                     Source = PrintFilamentSourceMeasurement.Length,
                     Filament = new FilamentSummary

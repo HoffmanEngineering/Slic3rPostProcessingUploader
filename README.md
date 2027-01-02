@@ -223,7 +223,7 @@ For multi-filament prints (OrcaSlicer, Bambu Studio, Anycubic Slicer Next, Prusa
 - `Slot 2 · Black (#080A0D) · PLA`
 - `Slot 4 · Blue (#0078BF) · PETG`
 
-The color name is derived from the slicer's `filament_colour` setting, so you can match each entry to the right spool on 3D Print Log even when the printer has filaments loaded in a different order than the slicer. Slots with no usage are omitted.
+The color name is derived from the slicer's `filament_colour` setting, so you can match each entry to the right spool on 3D Print Log even when the printer has filaments loaded in a different order than the slicer. Slots with no usage are omitted. Each entry also carries its original zero-based `slot` number, so clients can match it to the loaded spool without shifting usage when a tool is skipped.
 
 ## Note Templates
 
